@@ -1,0 +1,9 @@
+{
+  "name": "ResiliRoute — My trip",
+  "short_name": "My trip",
+  "start_url": "/traveller",
+  "display": "standalone",
+  "background_color": "#F4F6FF",
+  "theme_color": "#0D2AF2",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

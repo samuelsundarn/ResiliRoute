@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control room — ResiliRoute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/console.css">
+</head>
+<body class="console">
+  <header class="topbar">
+    <a class="mark" href="/" title="Back to the overview" id="brand"><img src="/favicon.svg" alt="" width="28" height="28"><span>ResiliRoute</span></a>
+    <span class="tb-sub">Control room, Delhi hub <small id="netId"></small></span>
+    <div class="clock" aria-label="Simulation time"><span class="num" id="simClock">16:30</span><small>IST, simulated</small></div>
+    <ol class="stepper" id="stepper" aria-label="Recovery progress">
+      <li data-s="detect">Detect</li><li data-s="assess">Assess</li><li data-s="plan">Plan</li>
+      <li data-s="approve">Approve</li><li data-s="notify">Notify</li><li data-s="recover">Recover</li>
+    </ol>
+    <label class="live-sw" title="On: Gemini + live weather. Off: built-in demo mode, no external calls.">
+      <input type="checkbox" id="liveSw" role="switch" checked><span class="sw" aria-hidden="true"></span><span class="sw-t" id="liveSwT">Live AI</span>
+    </label>
+    <div class="pills">
+      <span class="pill" id="pillGemini" title="Gemini status"><i></i>Gemini</span>
+      <span class="pill" id="pillWeather" title="Weather feed status"><i></i>Weather</span>
+      <span class="pill" id="pillStream" title="Live stream"><i></i>Live</span>
+    </div>
+    <nav class="tb-links">
+      <a href="/traveller" target="_blank" rel="noopener">Traveller app</a>
+      <a href="/kiosk" target="_blank" rel="noopener">Voice kiosk</a>
+    </nav>
+    <span class="avatar" title="Controller: Syamsundar Nakkina">SN</span>
+  </header>
+
+  <main class="grid">
+    <!-- LEFT -->
+    <aside class="col col-left">
+      <section class="panel describe">
+        <h2>Describe any disruption</h2>
+        <form id="customForm">
+          <textarea id="customText" rows="3" placeholder="e.g. Dense fog at Delhi from 6 pm to 9 pm at 40% capacity, and Lucknow trains running 2 hours late"></textarea>
+          <button class="btn btn-lime small" id="customBtn">Run it</button>
+        </form>
+        <div class="examples" id="examples">
+          <button type="button">Fog at Delhi 6 pm to 9 pm, 40% capacity</button>
+          <button type="button">Mumbai runway closed 17:30 to 19:00 and Jaipur trains 90 min late</button>
+          <button type="button">ATC staff shortage at Bengaluru 18:00-21:00, half capacity</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Simulate an event</h2>
+        <div class="incidents">
+          <button class="incident" data-ev="storm"><span class="ic ic-storm" aria-hidden="true"></span><span><b>Thunderstorm at Delhi</b><small>Weather nowcast feed</small></span></button>
+          <button class="incident" data-ev="ils"><span class="ic ic-ils" aria-hidden="true"></span><span><b>ILS fault, runway 29</b><small>Airport asset-health stream</small></span></button>
+          <button class="incident" data-ev="signal"><span class="ic ic-rail" aria-hidden="true"></span><span><b>Signal failure near Rewari</b><small>Rail asset-health stream</small></span></button>
+        </div>
+        <h3>Then change the conditions</h3>
+        <div class="chips">
+          <button class="chip" data-ev="storm_clears">Storm clears early</button>
+          <button class="chip" data-ev="repair_slip">Repair ETA slips</button>
+          <button class="chip" data-ev="seats_sold">Mumbai seats sell out</button>
+        </div>
+        <div class="resets"><button class="reset" id="newDayBtn">Generate a new day</button><button class="reset" id="resetBtn">Reset the demo</button></div>
+      </section>
+      <section class="panel feeds">
+        <h2>Live feeds</h2>
+        <div class="wx" id="wx">
+          <div class="wx-live" id="wxLive">Delhi weather: connecting…</div>
+          <div class="wx-cities" id="wxCities"></div>
+          <div class="gauges" id="gauges"></div>
+        </div>
+        <h3>Asset health</h3>
+        <ul class="assets" id="assets"></ul>
+      </section>
+    </aside>
+
+    <!-- CENTER -->
+    <section class="col col-center">
+      <div class="panel map-panel">
+        <div class="map-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-view="map">Network</button>
+          <button role="tab" aria-selected="false" data-view="cams">Terminal cameras</button>
+        </div>
+        <div class="disruptions" id="disruptions"></div>
+        <div class="view view-map" id="viewMap">
+          <svg id="netMap"></svg>
+          <figure class="cap" id="capChart" aria-label="Delhi runway slots per 15 minutes"></figure>
+          <aside class="node-card" id="nodeCard" hidden aria-live="polite"></aside>
+          <div class="map-ctrl">
+            <button id="zoomOut" hidden>Show all of India</button>
+            <button id="mapFull" aria-pressed="false">Expand</button>
+          </div>
+          <div class="legend">
+            <span><i style="background:#5E78FF"></i>On time</span><span><i style="background:#FFB020"></i>Delayed</span>
+            <span><i class="dash" style="--c:#FF5A6E"></i>Consolidated</span><span><i style="background:#D7F12C"></i>Moved to rail</span>
+            <span><i class="sq"></i>Rail station</span>
+          </div>
+          <div class="map-empty" id="mapHint">Simulate an event to start. Every agent step will appear here as it happens.</div>
+        </div>
+        <div class="view view-cams" id="viewCams" hidden>
+          <div class="cams" id="cams"></div>
+          <div class="cam-side">
+            <h3>Vision agent advice</h3>
+            <ul id="camAdvice"></ul>
+            <div class="vision-box">
+              <p>Check a real frame with Gemini Vision: use your webcam or upload a photo of a queue.</p>
+              <div class="vision-actions">
+                <button class="btn btn-lime small" id="camBtn">Use webcam</button>
+                <label class="btn btn-ghost small">Upload photo<input type="file" accept="image/*" id="camFile" hidden></label>
+              </div>
+              <video id="camVideo" playsinline muted hidden></video>
+              <div id="visionOut" class="vision-out"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis">
+        <div class="kpi"><b class="num" data-k="trips_affected">0</b><span>Trips disrupted</span></div>
+        <div class="kpi"><b class="num" data-k="pax_affected">0</b><span>Travellers affected</span></div>
+        <div class="kpi"><b class="num" data-k="missed_connections">0</b><span>Connections at risk</span></div>
+        <div class="kpi"><b class="num" data-k="crew_breaches">0</b><span>Crews over duty limit</span></div>
+        <div class="kpi"><b class="num" data-k="priority_affected">0</b><span>Priority travellers</span></div>
+        <div class="kpi"><b class="num" data-k="wo">0</b><span>Open work orders</span></div>
+      </div>
+
+      <div class="lower">
+        <section class="panel feed-panel">
+          <h2>Agent activity <span class="live-dot" aria-hidden="true"></span></h2>
+          <ol class="feed" id="feed" aria-live="polite"></ol>
+        </section>
+        <section class="panel data-panel">
+          <div class="dtabs" role="tablist" id="dtabs">
+            <button role="tab" aria-selected="true" data-t="trips">Trips</button>
+            <button role="tab" aria-selected="false" data-t="priority">Priority travellers</button>
+            <button role="tab" aria-selected="false" data-t="crew">Crew</button>
+            <button role="tab" aria-selected="false" data-t="missed">Connections</button>
+            <button role="tab" aria-selected="false" data-t="wo">Work orders</button>
+            <button role="tab" aria-selected="false" data-t="audit">Audit trail</button>
+          </div>
+          <div class="dbody" id="dbody"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <aside class="col col-right">
+      <section class="panel decision" id="decision"></section>
+    </aside>
+  </main>
+
+  <dialog class="approve" id="approveDlg" aria-labelledby="apTitle">
+    <form method="dialog" class="ap-inner" id="apForm">
+      <header class="ap-head">
+        <div><p class="ap-k" id="apKicker">Review plan</p><h2 id="apTitle">Option</h2></div>
+        <button class="x" value="cancel" aria-label="Close">×</button>
+      </header>
+      <div class="ap-metrics" id="apMetrics"></div>
+      <h3>Actions in this plan</h3>
+      <p class="ap-hint">Untick any action to override it. The numbers above update before you commit.</p>
+      <ul class="ap-actions" id="apActions"></ul>
+      <div class="ap-fields">
+        <label>Controller<input id="apController" value="S. Nakkina" autocomplete="off"></label>
+        <label>Reason <small id="apReasonHint">(optional)</small><textarea id="apReason" rows="2" placeholder="e.g. keep RR 214 for the Jaipur VIP group"></textarea></label>
+      </div>
+      <footer class="ap-foot">
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button type="button" class="hold" id="holdBtn"><span class="hold-fill"></span><span class="hold-t">Hold to approve</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/crowd.js"></script>
+  <script src="/assets/js/console.js"></script>
+</body>
+</html>

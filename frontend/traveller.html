@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D2AF2">
+  <title>My trip — ResiliRoute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/traveller.css">
+</head>
+<body class="trav">
+  <aside class="trav-side">
+    <a class="mark" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>ResiliRoute</span></a>
+    <h1>What a traveller sees.</h1>
+    <p>Each affected traveller gets a message in their own language, with a seat already held for them. They can accept it, pick another option, switch to rail or take a refund, without queuing at a desk.</p>
+    <p class="hint">Pick one of the travellers on the phone, or open a PNR from the control room. Choices made here show up live in the control room.</p>
+  </aside>
+  <div class="phone" role="application" aria-label="Traveller app">
+    <div class="notch" aria-hidden="true"></div>
+    <div class="screen" id="screen"></div>
+  </div>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/traveller.js"></script>
+</body>
+</html>

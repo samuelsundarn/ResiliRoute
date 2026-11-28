@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice kiosk — ResiliRoute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/kiosk.css">
+</head>
+<body class="kiosk">
+  <header class="k-top">
+    <a class="mark" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>ResiliRoute</span></a>
+    <span class="k-where">Help point, Terminal 3</span>
+    <div class="k-langs" role="group" aria-label="Choose language" id="langs">
+      <button data-l="en" aria-pressed="true">English</button>
+      <button data-l="hi" aria-pressed="false">हिन्दी</button>
+      <button data-l="ta" aria-pressed="false">தமிழ்</button>
+      <button data-l="te" aria-pressed="false">తెలుగు</button>
+    </div>
+  </header>
+  <main class="k-main">
+    <section class="k-voice">
+      <h1 id="kTitle">Tap the circle and tell me your PNR.</h1>
+      <button class="orb" id="orb" aria-label="Start speaking">
+        <span class="orb-ring r1"></span><span class="orb-ring r2"></span><span class="orb-ring r3"></span>
+        <span class="orb-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg></span>
+      </button>
+      <p class="k-state" id="kState">Ready</p>
+      <div class="k-ctrl">
+        <button class="k-stop" id="stopBtn" hidden><span aria-hidden="true">■</span> Stop speaking</button>
+        <label class="k-hf" title="Listens again after each answer and stops talking as soon as you speak"><input type="checkbox" id="handsFree" checked> Hands-free conversation</label>
+      </div>
+      <p class="k-note" id="kNote"></p>
+    </section>
+    <section class="k-chat">
+      <ol class="chat" id="chat" aria-live="polite"></ol>
+      <div class="quick" id="quick"></div>
+      <form class="k-input" id="kForm"><input id="kText" autocomplete="off" placeholder="Or type here, e.g. my PNR is ABC123"><button class="btn btn-lime">Send</button></form>
+      <div class="k-card" id="kCard" hidden></div>
+    </section>
+  </main>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/kiosk.js"></script>
+</body>
+</html>

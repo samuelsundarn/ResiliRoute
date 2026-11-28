@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResiliRoute — AI disruption recovery</title>
+  <meta name="description" content="Five AI agents that detect travel disruptions, simulate the cascade, propose recovery plans and keep every traveller informed — with a human in control.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/landing.css">
+</head>
+<body class="landing">
+  <header class="nav" id="top">
+    <a class="mark" href="/" aria-label="ResiliRoute home">
+      <img src="/favicon.svg" alt="" width="30" height="30"><span>ResiliRoute</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#story">How it works</a>
+      <a href="#agents">Agents</a>
+      <a href="#try">Try it</a>
+    </nav>
+    <a class="btn btn-blue nav-cta" href="/console">Open control room</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-title" id="heroTitle">When the network breaks, we bend it back.</h1>
+        <p class="hero-sub">ResiliRoute is a team of AI agents for airline, airport, rail and maintenance operators. It spots a disruption, plays out the knock-on effects, drafts recovery plans and keeps every traveller informed, while a human controller makes the call.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="/console">Open the control room</a>
+          <a class="btn btn-ghost" href="#story">See a storm play out</a>
+        </div>
+        <p class="hero-meta" id="heroMeta">Demo network: 80 flights, 20 trains, 20,000+ bookings and 105 crew rosters around Delhi.</p>
+      </div>
+      <div class="hero-map" aria-hidden="true">
+        <svg id="heroMap"></svg>
+        <div class="hero-board" id="heroBoard"></div>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-label="A storm at Delhi, step by step">
+      <div class="story-stage">
+        <div class="story-map-card">
+          <svg id="storyMap"></svg>
+          <div class="story-hud" id="storyHud">
+            <div class="hud-clock num" id="hudClock">16:40</div>
+            <div class="hud-stats" id="hudStats"></div>
+          </div>
+          <div class="story-progress"><span id="storyBar"></span></div>
+        </div>
+      </div>
+      <ol class="story-steps">
+        <li class="step" data-step="0">
+          <time>16:40</time>
+          <h2>A storm cell builds west of Delhi.</h2>
+          <p>Sentinel watches the weather nowcast, flight and train status, and asset-health sensors together. Reflectivity crosses 45 dBZ, and it declares a disruption before the first flight is held.</p>
+        </li>
+        <li class="step" data-step="1">
+          <time>16:41</time>
+          <h2>Ripple plays out the knock-on effects.</h2>
+          <p>Runway slots, aircraft rotations, connections and crew duty limits form one graph. In under a second it finds 40 disrupted trips, 88 connections that will break and 15 crews heading past their legal duty time.</p>
+        </li>
+        <li class="step" data-step="2">
+          <time>16:42</time>
+          <h2>Pathfinder drafts three ways out.</h2>
+          <p>Hold every flight, thin the schedule, or move short-haul travellers to rail. Each plan is solved against real constraints and arrives with its cost, delay, protection and a confidence score it can explain.</p>
+        </li>
+        <li class="step" data-step="3">
+          <time>16:43</time>
+          <h2>A controller makes the call.</h2>
+          <p>Nothing changes until a person approves. The controller can drop any action, add a reason and see the effect before committing. Every decision lands in the audit trail.</p>
+        </li>
+        <li class="step" data-step="4">
+          <time>16:44</time>
+          <h2>Every traveller hears it first from us.</h2>
+          <p>Herald sends 2,500+ personalised messages over WhatsApp, SMS, app and email, in English, Hindi, Tamil and Telugu. Each one holds a seat and a one-tap way to change it.</p>
+        </li>
+        <li class="step" data-step="5">
+          <time>17:30</time>
+          <h2>The storm clears early. The plan adapts.</h2>
+          <p>New information re-runs the analysis on its own. The controller sees exactly what changed and approves the update, and Fixer's runway inspection is already scheduled.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="agents" id="agents">
+      <div class="agents-head" data-reveal>
+        <h2>Five agents, one relay.</h2>
+        <p>A supervisor routes the work. Each agent does one job well and hands a clear result to the next.</p>
+      </div>
+      <div class="relay" id="relay">
+        <svg class="relay-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path id="relayPath" d="M0 10 H1000"/></svg>
+        <article class="agent" data-reveal style="--i:0">
+          <span class="agent-n">1</span><h3>Sentinel</h3>
+          <p>Detects disruptions from weather, flight and train status, and asset-health streams.</p>
+          <small>Hands over: what broke, where, how bad</small>
+        </article>
+        <article class="agent" data-reveal style="--i:1">
+          <span class="agent-n">2</span><h3>Ripple</h3>
+          <p>Simulates the cascade: missed connections, crew duty limits, priority travellers.</p>
+          <small>Hands over: who is affected and why</small>
+        </article>
+        <article class="agent" data-reveal style="--i:2">
+          <span class="agent-n">3</span><h3>Pathfinder</h3>
+          <p>Builds recovery plans under slot, seat, connection and crew constraints, and explains the trade-offs.</p>
+          <small>Hands over: ranked plans with confidence</small>
+        </article>
+        <article class="agent" data-reveal style="--i:3">
+          <span class="agent-n">4</span><h3>Fixer</h3>
+          <p>Triages the failed asset, raises the work order and estimates the repair window.</p>
+          <small>Hands over: when the asset is back</small>
+        </article>
+        <article class="agent" data-reveal style="--i:4">
+          <span class="agent-n">5</span><h3>Herald</h3>
+          <p>Tells every traveller in their language and channel, and handles self-service rebooking.</p>
+          <small>Hands over: who has moved, who needs help</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="explain">
+      <div class="explain-copy" data-reveal>
+        <h2>Every recommendation shows its working.</h2>
+        <p>A solver decides what is feasible. Gemini explains it in plain language. The confidence score is built from named uncertainties, so a controller can see what would change the answer.</p>
+        <ul class="explain-list">
+          <li>Deterministic slot, seat and crew-legality checks</li>
+          <li>Weights the controller can move: cost, delay, protection, crew</li>
+          <li>Override any action and preview the effect before approving</li>
+        </ul>
+      </div>
+      <figure class="conf-card" data-reveal>
+        <div class="conf-top">
+          <div>
+            <p class="conf-k">Option C</p>
+            <p class="conf-name">Multimodal shift</p>
+          </div>
+          <svg class="ring" viewBox="0 0 120 120" aria-label="Confidence 82 percent">
+            <circle cx="60" cy="60" r="50" class="ring-bg"/>
+            <circle cx="60" cy="60" r="50" class="ring-fg" pathLength="100"/>
+            <text x="60" y="68" text-anchor="middle" class="ring-t">82%</text>
+          </svg>
+        </div>
+        <ul class="factors">
+          <li><span>Base confidence</span><i style="--w:93%"></i><b>+93</b></li>
+          <li><span>Storm end-time uncertainty</span><i class="neg" style="--w:5%"></i><b>−4.5</b></li>
+          <li><span>Repair window spread</span><i class="neg" style="--w:3%"></i><b>−2.1</b></li>
+          <li><span>Crew breaches still open</span><i class="neg" style="--w:7%"></i><b>−7.5</b></li>
+          <li><span>Deterministic slot plan</span><i class="pos" style="--w:2%"></i><b>+2</b></li>
+        </ul>
+        <figcaption>Protects 94% of disrupted travellers the same day and moves 299 of them to rail.</figcaption>
+      </figure>
+    </section>
+
+    <section class="try" id="try">
+      <h2 data-reveal>Try it yourself.</h2>
+      <div class="doors">
+        <a class="door door-console" href="/console" data-reveal style="--i:0">
+          <span class="door-who">For operations controllers</span>
+          <span class="door-title">Control room</span>
+          <span class="door-text">Trigger a storm, an ILS fault or a rail signal failure and run the whole recovery.</span>
+        </a>
+        <a class="door door-traveller" href="/traveller" data-reveal style="--i:1">
+          <span class="door-who">For travellers</span>
+          <span class="door-title">Traveller app</span>
+          <span class="door-text">Open a booking, read the message in your language and rebook in one tap.</span>
+        </a>
+        <a class="door door-kiosk" href="/kiosk" data-reveal style="--i:2">
+          <span class="door-who">For the terminal</span>
+          <span class="door-title">Voice kiosk</span>
+          <span class="door-text">Speak in English, Hindi, Tamil or Telugu to check status and rebook.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <p class="foot-team">Team Genesis</p>
+      <p>Syamsundar Nakkina, Teja Swaroopa Nandigam, Vishnu Koyyana</p>
+    </div>
+    <p>Built for the Hexaware Mavericks Gen AI Designathon. All flights, trains and travellers are simulated.</p>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/landing.js"></script>
+</body>
+</html>
