@@ -43,31 +43,6 @@ To open the traveller app on a phone, connect the phone to the same Wi-Fi and vi
 
 ---
 
-## 4-minute demo script
-
-1. **Landing page (40 s).** Scroll slowly through the storm story, the agent relay and the confidence card.
-2. **Control room: Thunderstorm at Delhi (60 s).** Watch Sentinel detect it from the weather feed, Fixer raise a
-   runway inspection work order, Ripple size the cascade (40 trips, 4,588 travellers, 88 connections, 15 crews)
-   and Pathfinder draft three options. Point at the runway-capacity chart.
-3. **Decide (40 s).** Open "Adjust what matters most" and drag the sliders: the ranking re-orders live.
-   Click **Review & approve**, untick one action (override), type a reason, and **hold** the button to approve.
-4. **Notify (30 s).** Herald sends 2,500+ messages in English, Hindi, Tamil and Telugu. Click
-   **Open as traveller** on a message and rebook in the phone view. The self-service counter updates live.
-5. **Prove it isn't scripted (60 s).** Ask a judge to describe a disruption in the
-   **Describe any disruption** box, e.g. "Fog at Delhi 6 pm to 9 pm at 40% capacity and Lucknow trains 2 hours late".
-   Gemini turns it into structured events and the real simulation solves it. Then type a question in
-   **Ask Pathfinder**, e.g. "What if we keep RR 204 flying?" or "What if it lasts 1 hour longer?". The solver re-runs it
-   and shows before/after numbers; click **Add as Option D** to make it an approvable plan.
-   **Generate a new day** creates a fresh random network so the numbers are different every run.
-6. **Re-plan (30 s).** Click **Storm clears early**. The plan re-runs and shows what changed for your active option.
-7. **Extras (40 s).** Terminal cameras tab (vision agent + Gemini Vision on your webcam), Work orders tab
-   (advance to "Mark repaired"), the Voice kiosk in Hindi or Telugu, and the Audit trail.
-
-Also try **ILS fault, runway 29** and **Signal failure near Rewari**: these come from the asset-health stream and go
-through Fixer's triage and repair-window estimate first. Click **Reset the demo** between runs.
-
----
-
 ## How it works
 
 ```
